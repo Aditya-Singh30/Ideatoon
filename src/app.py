@@ -3,7 +3,7 @@ from flask import Flask
 import sqlite3
 import os
 
-from init_db import 
+from init_db import init_db
 
 # Creates the Flask application object named app.  
 app = Flask(__name__)
