@@ -1,6 +1,9 @@
 # importing flask module in app.py file. 
 from flask import Flask 
 import sqlite3
+import os
+
+from init_db import 
 
 # Creates the Flask application object named app.  
 app = Flask(__name__)
@@ -12,6 +15,8 @@ def home():
     return "Welecome to IDEATOON!"
 
 def get_connection():
+    # gets the path to the database file.
+    db_path = os.path.join(os.path.dirname(__file__), 'ideas.db')
     # creates connection to the database file ideas.db. 
     connection = sqlite3.connect('ideas.db')
     # sets the row factory to sqlite3.Row. Allows to access columns by their names instead of python tuples (idexes).
