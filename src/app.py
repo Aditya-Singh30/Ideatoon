@@ -32,10 +32,14 @@ def home():
     # Sends the user to the list of ideas page when the root URL is accessed.
     return redirect(url_for("list_ideas"))
 
+# adjusted to encount for tag filters
 @app.route("/ideas")
 def list_ideas():
     # gets the serach text from the URL, uses "" if none
     search = request.args.get("q", "").strip()
+    tag = request.args.get("tag", "").strip()
+    difficulty = request.args.get("difficulty", "").strip()
+
     # establishes a connection to the database using the get_connection() function.
     connection = get_connection()
 
@@ -67,8 +71,18 @@ def list_ideas():
 
     # closes the connection to the database after executing the query to prevent leaks.
     connection.close()
+
+    if tag in TAGS:
+        ideas = [idea for idea in ideas if idea["tags"] == tag]
+    else:
+        tag = ""
+    if difficulty in DIFFICULTIES:
+        ideas = [idea for idea in ideas if idea["difficulty"] == difficulty]
+    else:
+        difficulty = ""
+
     # Show index.html and give it the ideas and the search text 
-    return render_template("index.html", ideas=ideas, search=search)
+    return render_template("index.html", ideas=ideas, search=search, tag=tag, difficulty=difficulty, tags=TAGS, difficulties=DIFFICULTIES)
 
 @app.route("/ideas/new", methods=["GET", "POST"])
 def new_idea():
@@ -240,26 +254,21 @@ def add_comment(idea_id):
     # Send the user back to the idea page, jumping down to the comments section.
     return redirect(url_for("idea_detail", idea_id=idea_id) + "#comments")
 
-# Run this function whenever a page is not found (error 404).
+
 @app.errorhandler(404)
 def page_not_found(error):
-    # Show our friendly error page with the 404 status code.
     return render_template("errorPage.html", code=404, message="That page does not exist."), 404
 
-
-# Run this function when someone uses the wrong method, like opening the like URL in the address bar (405).
 @app.errorhandler(405)
 def method_not_allowed(error):
     return render_template("errorPage.html", code=405, message="That action is not allowed here."), 405
 
 
-# Run this function when something crashes in our code (error 500).
 @app.errorhandler(500)
 def server_error(error):
     return render_template("errorPage.html", code=500, message="Something went wrong on our end."), 500
 
 
-# Run this function if the database itself has a problem.
 @app.errorhandler(sqlite3.Error)
 def database_error(error):
     return render_template("errorPage.html", code=500, message="A database error happened."), 500
