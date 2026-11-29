@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Post an idea{% endblock %}
+{% block content %}
+  <h1>Post an idea</h1>
+
+  {% if errors %}
+    <ul>
+      {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <form method="post">
+    <label>Title
+      <input type="text" name="title" value="{{ form['title'] }}" maxlength="100" required>
+    </label>
+
+    <label>Description
+      <textarea name="description" rows="8" minlength="10" maxlength="5000" required>{{ form['description'] }}</textarea>
+    </label>
+
+    <label>Tag
+      <select name="tags">
+        {% for tag in tags %}<option value="{{ tag }}" {% if form['tags'] == tag %}selected{% endif %}>{{ tag }}</option>{% endfor %}
+      </select>
+    </label>
+
+    <label>Difficulty
+      <select name="difficulty">
+        {% for level in difficulties %}<option value="{{ level }}" {% if form['difficulty'] == level %}selected{% endif %}>{{ level }}</option>{% endfor %}
+      </select>
+    </label>
+
+    <label>Your name
+      <input type="text" name="author" value="{{ form['author'] }}" maxlength="50" required>
+    </label>
+
+    <button type="submit">Post idea</button>
+  </form>
+{% endblock %}

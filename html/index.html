@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Browse ideas{% endblock %}
+{% block content %}
+  <h1>{% if search %}Results for "{{ search }}"{% else %}All ideas{% endif %}</h1>
+
+  {% if not ideas %}
+    <p>
+      {% if search %}No ideas matched your search. <a href="{{ url_for('list_ideas') }}">Clear search</a>
+      {% else %}No ideas yet. <a href="{{ url_for('new_idea') }}">Post the first one!</a>{% endif %}
+    </p>
+  {% endif %}
+
+  {% for idea in ideas %}
+    <article>
+      <h2><a href="{{ url_for('idea_detail', idea_id=idea['id']) }}">{{ idea['title'] }}</a></h2>
+      <p>
+        Tag: {{ idea['tags'] }} |
+        Difficulty: {{ idea['difficulty'] }} |
+        by {{ idea['author'] }} . {{ idea['created_time'] }}
+      </p>
+      <p>{{ idea['description'][:200] }}{% if idea['description']|length > 200 %}...{% endif %}</p>
+      <div>
+        <form action="{{ url_for('like_idea', idea_id=idea['id']) }}" method="post">
+          {# &#9829 is code for heart symbol #}
+          <button type="submit">&#9829; {{ idea['likes'] }}</button>
+        </form>
+        <a href="{{ url_for('idea_detail', idea_id=idea['id']) }}#comments">{{ idea['comment_count'] }} comment(s)</a>
+      </div>
+    </article>
+  {% endfor %}
+{% endblock %}

@@ -1,7 +1,7 @@
 # importing sqlite3 module in init_db.py file.
 import sqlite3
 
-def init_db(path="ideas.db"):
+def create_tables(path="ideas.db"):
     """"Creates the ideas table in the database if it does not already exist."""
     # opens a connection to the database file named ideas.db.  
     connect = sqlite3.connect(path)
@@ -37,4 +37,5 @@ def init_db(path="ideas.db"):
 
 # main method to run method
 if __name__ == "__main__":
-    init_db()
+    create_tables()
+    print("Database is good")

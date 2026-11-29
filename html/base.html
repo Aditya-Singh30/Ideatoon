@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ideatoon{% endblock %} | Ideatoon</title>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('list_ideas') }}">Ideatoon</a>
+    <form action="{{ url_for('list_ideas') }}" method="get">
+      <input type="search" name="q" value="{{ search or '' }}" placeholder="Search ideas..." maxlength="100">
+      <button type="submit">Search</button>
+    </form>
+    <a href="{{ url_for('new_idea') }}">+ Post an idea</a>
+  </header>
+
+  <main>
+    {% for message in get_flashed_messages() %}
+      <div>{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  
+</body>
+</html>
