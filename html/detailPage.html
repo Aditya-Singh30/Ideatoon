@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ idea['title'] }}{% endblock %}
+{% block content %}
+  <article>
+    <h1>{{ idea['title'] }}</h1>
+    <p>
+      Tag: {{ idea['tags'] }} |
+      Difficulty: {{ idea['difficulty'] }} |
+      by {{ idea['author'] }} . {{ idea['created_time'] }}
+    </p>
+    <p>{{ idea['description'] }}</p>
+    <div>
+      <form action="{{ url_for('like_idea', idea_id=idea['id']) }}" method="post">
+        <button type="submit">&#9829; {{ idea['likes'] }}</button>
+      </form>
+      <a href="{{ url_for('list_ideas') }}">Back to all ideas</a>
+    </div>
+  </article>
+
+  <section id="comments">
+    <h2>Comments ({{ comments|length }})</h2>
+
+    {% for comment in comments %}
+      <div>
+        <p><strong>{{ comment['author'] }}</strong> . {{ comment['created_time'] }}</p>
+        <p>{{ comment['body'] }}</p>
+      </div>
+    {% else %}
+      <p>No comments yet. Start the conversation!</p>
+    {% endfor %}
+
+    {% if errors %}
+      <ul>
+        {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('add_comment', idea_id=idea['id']) }}">
+      <label>Your name
+        <input type="text" name="author" value="{{ form.get('author', '') }}" maxlength="50" required>
+      </label>
+      <label>Comment
+        <textarea name="body" rows="4" maxlength="1000" required>{{ form.get('body', '') }}</textarea>
+      </label>
+      <button type="submit">Add comment</button>
+    </form>
+  </section>
+{% endblock %}
