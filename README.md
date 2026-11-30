@@ -43,38 +43,39 @@ Video Walkthrough:
 - Finishing README and testing [x]
 
 ## Setup:
-- Python 3 must be installed. The following steps work on macOS/Linux. Windows variations will be mentioned as well.
+Python 3 must be installed. The following steps work on macOS/Linux. Windows variations will be mentioned as well.
 
-- Step 1 (download the project):
-- git clone https://github.com/Aditya-Singh30/Ideatoon.git
-- cd Ideatoon
+Step 1 (download the project):
+- ```git clone https://github.com/Aditya-Singh30/Ideatoon.git```
+- ```cd Ideatoon```
 
-- Step 2 (Create and activate python virtual environment)
-- python3 -m venv venv
-- source venv/bin/activate
-- (* Windows: venv\Scripts\activate *)
+Step 2 (Create and activate python virtual environment)
+- ```python3 -m venv venv```
+- ```source venv/bin/activate```
+- (* Windows: ```venv\Scripts\activate``` *)
 
-- Step 3 (Install the dependencies):
-- pip install -r requirements.txt
+Step 3 (Install the dependencies):
+- ```pip install -r requirements.txt```
 
-- Step 4 (Run the app):
-- python src/app.py
+Step 4 (Run the app):
+- ```python src/app.py```
 
-- Once the app is running, navigate to http://127.0.0.1:5000 in your browser to view output.
+Once the app is running, navigate to http://127.0.0.1:5000 in your browser to view output.
 
-- Stopping the program:
+Stopping the program:
 - Run CTRL + C in the terminal to stop the application
 - Run ```deactivate``` to stop the virtual environment
 
 # Example Case (adding an idea):
 ![Example Case Ideas](docs/image2.png)
 - Example Input:
-    - Title: Test
-    - Description: Testing my test out for the application
-    - Tag: Hackathon
-    - Difficulty: Junior
-    - Name: Aditya Singh
+    - Title: ```Test```
+    - Description: ```Testing my test out for the application```
+    - Tag: ```Hackathon```
+    - Difficulty: ```Junior```
+    - Name: ```Aditya Singh```
 - Example ouput:
+
 ![Example Case Home](docs/image.png)
 
 
