@@ -4,8 +4,19 @@ Ideatoon is a platform where developers can post project ideas, browse and searc
 ## Problem
 Developers often struggle with coming up with ideas for a project as well as pursuing current project ideas. Current solutions to this mainly consist of talking on broken subreddits, ChatGPT, or Discord, where chatting about their idea could be long, unhelpful, and inconvenient. I believe a project that could solve this issue could help developers in the development phase of creating their personal projects.
 
+## How it Works:
+- Users can submit project ideas with a title, description, tags, difficulty level, and author name.
+- Browse existing ideas, search by keywords, or filter projects by tags.
+- Like ideas and leave comments to share feedback or express interest.
+- Users can update an idea's status to show its development progress.
+
+## System design 
+![System design diagram](docs/system-design.png)
+
+The user views the HTML page and sends a request to the Flask server. The server then checks the input and decides what to do. It will then either read or save the particular data in the SQLite database and then sends back the updated page.
+
 ## Demo
-Video Walkthrough:
+Video Walkthrough: https://youtu.be/j3ix0OXmL0c 
 
 ## Features/MVP
  - [x] Post an idea with a title, description, tags, name, and difficulty (entry-level or senior, etc.) 
@@ -15,7 +26,7 @@ Video Walkthrough:
  - [x] Error Handling 
  - [x] Tag Filtering
 
-## Tech Stack:
+## Tech Stack
  - Application Language: Python
  - Framework: Flask
  - Data Storage: SQLite
@@ -23,7 +34,7 @@ Video Walkthrough:
  - Version Control: GitHub
  - Development Environment: Visual Studio Code
 
-## Future Plans:
+## Future Plans
  - [x] Migrating to Spring Boot, Firebase, and/or React. 
  - [x] Adding Accounts and login 
  - [x] Editing ideas 
@@ -31,7 +42,7 @@ Video Walkthrough:
  - [x] Deploying the app Online 
  - [x] In-progress status bar for an idea/project 
 
-## Project Roadmap:
+## Project Roadmap
 - [x] Setting up the repo, virtual environment, and README 
 - [x] Making sure the Flask route works by creating a homepage that returns "Hello World" in the browser 
 - [x] Creating a database file with an ideas table. The table would include columns for the title, description, tags, author name, difficulty, and timestamp 
@@ -42,7 +53,7 @@ Video Walkthrough:
 - [x] Add error handling and input validation  
 - [x] Finishing README and testing 
 
-## Setup:
+## Setup
 Python 3 must be installed. The following steps work on macOS/Linux. Windows variations will be mentioned as well.
 
 Step 1 (download the project):
@@ -66,7 +77,7 @@ Stopping the program:
 - Run CTRL + C in the terminal to stop the application
 - Run ```deactivate``` to stop the virtual environment
 
-# Example Case (adding an idea):
+# Example Case (adding an idea)
 ![Example Case Ideas](docs/image2.png)
 - Example Input:
     - Title: ```Test```
@@ -79,12 +90,7 @@ Stopping the program:
 ![Example Case Home](docs/image.png)
 
 
-## System design :
-![System design diagram](docs/system-design.png)
-
-The user views the HTML page and sends a request to the Flask server. The server then checks the input and decides what to do. It will then either read or save the particular data in the SQLite database and then sends back the updated page.
-
-## Project Structure :
+## Project Structure 
 ```
 src/app.py      Flask app that routes, validates and considers errors
 src/init_db.py  Creates ideas and comments table

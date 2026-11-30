@@ -58,7 +58,7 @@ def list_ideas():
             """,
             (pattern, pattern, pattern, pattern, pattern),
         ).fetchall()
-    # Otherwrise there is no serach provided, so it selects all ideas from the database and counts the number of comments for each idea.
+    # Otherwise there is no serach provided, so it selects all ideas from the database and counts the number of comments for each idea.
     else:
         ideas = connection.execute(
             """
