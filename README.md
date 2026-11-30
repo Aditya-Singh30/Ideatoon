@@ -32,15 +32,15 @@ Video Walkthrough:
  - [x] In-progress status bar for an idea/project 
 
 ## Project Roadmap:
-- Setting up the repo, virtual environment, and README [x]
--  Making sure the Flask route works by creating a homepage that returns "Hello World" in the browser [x]
-- Creating a database file with an ideas table. The table would include columns for the title, description, tags, author name, difficulty, and timestamp [x]
-- Hardcoding a post idea where I would submit a title, description, and tag into the database and try showing the information in a browser. [x]
-- Create a page where you can search all the ideas within the database in the browser. [x]
-- Add a like button that would increase incrementally and would be saved [x]
-- Add a comment section where each comment would be stored in a list of comments in a database [x]
-- Add error handling and input validation  [x]
-- Finishing README and testing [x]
+- [x] Setting up the repo, virtual environment, and README 
+- [x] Making sure the Flask route works by creating a homepage that returns "Hello World" in the browser 
+- [x] Creating a database file with an ideas table. The table would include columns for the title, description, tags, author name, difficulty, and timestamp 
+- [x] Hardcoding a post idea where I would submit a title, description, and tag into the database and try showing the information in a browser. 
+- [x] Create a page where you can search all the ideas within the database in the browser. 
+- [x] Add a like button that would increase incrementally and would be saved 
+- [x] Add a comment section where each comment would be stored in a list of comments in a database 
+- [x] Add error handling and input validation  
+- [x] Finishing README and testing 
 
 ## Setup:
 Python 3 must be installed. The following steps work on macOS/Linux. Windows variations will be mentioned as well.
